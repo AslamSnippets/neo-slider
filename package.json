@@ -1,6 +1,6 @@
 {
   "name": "neo-slider",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Neo Slider — a tiny, dependency-free responsive carousel with breakpoints, rounded loop, swipe and autoplay.",
   "license": "MIT",
   "author": "AslamSnippets",

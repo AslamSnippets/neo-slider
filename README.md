@@ -17,7 +17,7 @@ The library is two files: `dist/neo-slider.min.css` and `dist/neo-slider.min.js`
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AslamSnippets/neo-slider@v1.0.0/dist/neo-slider.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AslamSnippets/neo-slider@v1.0.1/dist/neo-slider.min.css">
 
 <div
   data-neo-slider
@@ -38,7 +38,7 @@ The library is two files: `dist/neo-slider.min.css` and `dist/neo-slider.min.js`
   <article>…</article>
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/AslamSnippets/neo-slider@v1.0.0/dist/neo-slider.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/AslamSnippets/neo-slider@v1.0.1/dist/neo-slider.min.js" defer></script>
 ```
 
 The direct element children of a `data-neo-slider` element become the slides. Neo Slider builds the track, inert clones, arrows and dots around them, then auto-initializes every `[data-neo-slider]`. Without JavaScript, all slides remain visible. Pin a version in production. Run `npm run build` for unminified copies in `dist/`.
@@ -81,7 +81,7 @@ Breakpoints are **min-widths in pixels**, mobile-first. Base options apply first
 
 ```html
 <!-- Shared defaults for sliders created afterwards -->
-<script src="https://cdn.jsdelivr.net/gh/AslamSnippets/neo-slider@v1.0.0/dist/neo-slider.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AslamSnippets/neo-slider@v1.0.1/dist/neo-slider.min.js"></script>
 <script>
   NeoSlider.configure({
     gap: 24,
@@ -131,7 +131,7 @@ Every option works as a data attribute (kebab-case, for example `data-interval`)
 | `NeoSlider.autoInit(scope?)` | Initialize uninitialized `[data-neo-slider]` elements in `scope`. |
 | `NeoSlider.configure(options)` | Shallow-merge options into the shared defaults for future sliders. |
 | `NeoSlider.defaults` | Current shared defaults object. |
-| `NeoSlider.version` | `"1.0.0"`. |
+| `NeoSlider.version` | `"1.0.1"`. |
 
 There are no custom events, `onChange` callback, `destroy()` or keyboard handler in this minimal build.
 
@@ -178,9 +178,9 @@ Measured by `npm run size`:
 
 | File | Raw | Gzip | Brotli |
 | --- | ---: | ---: | ---: |
-| `dist/neo-slider.min.js` | 5,427 B | 2,684 B | 2,366 B |
-| `dist/neo-slider.min.css` | 1,895 B | 857 B | 711 B |
-| **Total** | **7,322 B** | **3,541 B** | **3,077 B** |
+| `dist/neo-slider.min.js` | 5,427 B | 2,684 B | 2,363 B |
+| `dist/neo-slider.min.css` | 1,895 B | 857 B | 713 B |
+| **Total** | **7,322 B** | **3,541 B** | **3,076 B** |
 
 Gzip and Brotli totals are below 5 kB; the raw total is not. The build adds only a short license banner to each file.
 

@@ -1,4 +1,4 @@
-/*! Neo Slider v1.0.0 | MIT License | https://github.com/AslamSnippets/neo-slider */
+/*! Neo Slider v1.0.1 | MIT License | https://github.com/AslamSnippets/neo-slider */
 (function (w, d) {
   "use strict";
 
@@ -403,7 +403,7 @@
     return root.__ns;
   }
 
-  N.version = "1.0.0";
+  N.version = "1.0.1";
   N.defaults = D;
   N.configure = (o) => {
     Object.assign(D, o);
