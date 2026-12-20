@@ -1,0 +1,38 @@
+{
+  "name": "neo-slider",
+  "version": "1.0.0",
+  "description": "Neo Slider — a tiny, dependency-free responsive carousel with breakpoints, rounded loop, swipe, autoplay and accessible controls.",
+  "license": "MIT",
+  "author": "AslamSnippets",
+  "homepage": "https://github.com/AslamSnippets/neo-slider#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AslamSnippets/neo-slider.git"
+  },
+  "main": "dist/neo-slider.min.js",
+  "style": "dist/neo-slider.min.css",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "size": "node scripts/size.mjs",
+    "serve": "python3 -m http.server 3001 --bind 0.0.0.0"
+  },
+  "keywords": [
+    "carousel",
+    "slider",
+    "vanilla-js",
+    "lightweight",
+    "responsive",
+    "touch",
+    "swipe",
+    "accessibility"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
