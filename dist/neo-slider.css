@@ -1,0 +1,226 @@
+/*! Neo Slider v1.0.0 | MIT License | https://github.com/AslamSnippets/neo-slider */
+/*
+ * Neo Slider v1.0.0 — core styles
+ * MIT License · https://github.com/AslamSnippets/neo-slider
+ *
+ * Theme it with CSS custom properties:
+ *   --ns-gap is set by the script (px) from the active breakpoint.
+ *   --ns-dot-active, --ns-control-bg, --ns-control-fg, --ns-focus are yours to change.
+ */
+
+.neo-slider {
+  --ns-items: 1;
+  --ns-gap: 24px;
+  --ns-duration: 420ms;
+  --ns-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Theme hooks. Override these on .neo-slider or any wrapper. */
+  --ns-control-bg: #ffffff;
+  --ns-control-fg: #17211c;
+  --ns-control-hover-bg: #17211c;
+  --ns-control-hover-fg: #ffffff;
+  --ns-control-border: rgba(23, 33, 28, 0.1);
+  --ns-control-shadow: 0 6px 18px rgba(23, 33, 28, 0.14);
+  --ns-dot: rgba(23, 33, 28, 0.26);
+  --ns-dot-hover: rgba(23, 33, 28, 0.52);
+  --ns-dot-active: #17211c;
+  --ns-focus: #1f6feb;
+
+  position: relative;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.neo-slider *,
+.neo-slider *::before,
+.neo-slider *::after {
+  box-sizing: border-box;
+}
+
+.neo-slider:focus {
+  outline: none;
+}
+
+.neo-slider:focus-visible {
+  outline: 2px solid var(--ns-focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Stage holds the clipping viewport and the overlaid arrows. */
+.neo-slider__stage {
+  position: relative;
+}
+
+.neo-slider__viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.neo-slider--dragging .neo-slider__viewport {
+  cursor: grabbing;
+}
+
+.neo-slider__track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ns-gap);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--ns-duration) var(--ns-ease);
+  will-change: transform;
+}
+
+.neo-slider__slide {
+  flex: 0 0 calc((100% - (var(--ns-items) - 1) * var(--ns-gap)) / var(--ns-items));
+  min-width: 0;
+}
+
+.neo-slider__slide img {
+  -webkit-user-drag: none;
+}
+
+.neo-slider--snapping .neo-slider__track,
+.neo-slider--dragging .neo-slider__track {
+  transition: none;
+}
+
+.neo-slider--dragging {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Arrows: 44px targets, quiet until you need them. */
+.neo-slider__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ns-control-border);
+  border-radius: 999px;
+  background: var(--ns-control-bg);
+  color: var(--ns-control-fg);
+  box-shadow: var(--ns-control-shadow);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transform: translate3d(0, -50%, 0);
+  transition:
+    transform 0.2s var(--ns-ease),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.neo-slider__arrow svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.neo-slider__arrow--prev {
+  left: 10px;
+}
+
+.neo-slider__arrow--next {
+  right: 10px;
+}
+
+@media (hover: hover) {
+  .neo-slider__arrow:hover:not(:disabled) {
+    transform: translate3d(0, -50%, 0) scale(1.07);
+    background: var(--ns-control-hover-bg);
+    color: var(--ns-control-hover-fg);
+    box-shadow: 0 10px 24px rgba(23, 33, 28, 0.2);
+  }
+}
+
+.neo-slider__arrow:active:not(:disabled) {
+  transform: translate3d(0, -50%, 0) scale(0.94);
+}
+
+.neo-slider__arrow:focus-visible {
+  outline: 2px solid var(--ns-focus);
+  outline-offset: 2px;
+}
+
+.neo-slider__arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Dots: a 32×44 hit area around a small 8px mark. The active mark grows into a pill. */
+.neo-slider__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-top: 10px;
+}
+
+.neo-slider__dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.neo-slider__dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ns-dot);
+  transition:
+    width 0.28s var(--ns-ease),
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .neo-slider__dot:hover::before {
+    background: var(--ns-dot-hover);
+    transform: scale(1.25);
+  }
+}
+
+.neo-slider__dot:focus-visible {
+  outline: 2px solid var(--ns-focus);
+  outline-offset: -4px;
+}
+
+.neo-slider__dot[aria-current="true"]::before {
+  width: 24px;
+  background: var(--ns-dot-active);
+}
+
+.neo-slider__arrow[hidden],
+.neo-slider__dots[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-slider__track,
+  .neo-slider__arrow,
+  .neo-slider__dot::before {
+    transition-duration: 0.01ms !important;
+  }
+}
