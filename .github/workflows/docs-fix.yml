@@ -1,0 +1,25 @@
+name: docs-fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          s = p.read_text()
+          s = s.replace("The demo page is `index.html` (run `npm run serve` and open `http://localhost:3001`). The library is two files: `dist/neo-slider.min.css` and `dist/neo-slider.min.js`.", "The library is two files: `dist/neo-slider.min.css` and `dist/neo-slider.min.js`.")
+          s = s.replace("Sources: `src/neo-slider.js`, `src/neo-slider.css`. Demo: `index.html`, `demo/demo.css`, `demo/demo.js`. Built files live in `dist/` are committed for jsDelivr.", "Sources: `src/neo-slider.js`, `src/neo-slider.css`. Built files live in `dist/` and are committed for jsDelivr.")
+          p.write_text(s)
+          PY
+          rm .github/workflows/docs-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: tidy README for the library-only repository"
+          git push
