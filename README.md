@@ -10,7 +10,7 @@
 - **Any number of sliders.** Share one config or give each slider its own. Tested with 120 sliders on one page.
 - **Quiet, accessible defaults.** Semantic ARIA, visible focus, 44 px arrow targets, reduced-motion support, and a 24 px default gap that follows proximity-based grouping.
 
-The demo page is `index.html` (run `npm run serve` and open `http://localhost:3001`). The library is two files: `dist/neo-slider.min.css` and `dist/neo-slider.min.js`.
+The library is two files: `dist/neo-slider.min.css` and `dist/neo-slider.min.js`.
 
 ## Quick start
 
@@ -211,7 +211,7 @@ npm run size       # prints raw, gzip and brotli sizes
 npm run serve      # python3 -m http.server on http://localhost:3001
 ```
 
-Sources: `src/neo-slider.js`, `src/neo-slider.css`. Demo: `index.html`, `demo/demo.css`, `demo/demo.js`. Built files live in `dist/` are committed for jsDelivr.
+Sources: `src/neo-slider.js`, `src/neo-slider.css`. Built files live in `dist/` and are committed for jsDelivr.
 
 ## License
 
